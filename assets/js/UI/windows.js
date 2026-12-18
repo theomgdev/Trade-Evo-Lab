@@ -77,6 +77,7 @@ let dataManWindow = jsPanel.create({
             <button id="get-data" class="bg-slate-500 hover:bg-slate-700 text-white font-bold py-2 px-4 rounded w-full mb-3" onclick="getData()">
                 Get Data
             </button>
+            <p class="text-sm mb-3"><a href="https://theomgdev.github.io/" target="_blank" rel="noopener noreferrer">Cahit Karahan</a> · <a href="https://theomgdev.github.io/DollarBars/" target="_blank" rel="noopener noreferrer">Replay markets in DollarBars ↗</a></p>
             <div id="evo-chart-data" style="overflow-y: auto; height: 100%;">
             </div>
         </div>

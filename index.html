@@ -1,51 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <base href="https://theomgdev.github.io/Trade-Evo-Lab/">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Evo Chart CSS -->
-  <link rel="stylesheet" href="assets/css/main.css">
-  <!-- JSPanel -->
-  <link rel="stylesheet" href="assets/css/lib/jspanel.css">
-  <script src="assets/js/lib/jspanel.js"></script>
-  <!-- JQuery -->
-  <script src="assets/js/lib/jquery-3.6.0.min.js"></script>
-  <!-- DataTables -->
-  <link rel="stylesheet" href="assets/css/lib/jquery.dataTables.min.css">
-  <script src="assets/js/lib/jquery.dataTables.min.js"></script>
-  <!-- Toastr -->
-  <link rel="stylesheet" href="assets/css/lib/toastr.min.css">
-  <script src="assets/js/lib/toastr.min.js"></script>
-  <!-- HTMX -->
-  <script src="assets/js/lib/htmx.min.js"></script>
-  <!-- Tailwind CSS -->
-  <script src="assets/js/lib/tailwind-3.4.3.min.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            clifford: '#da373d',
-          }
-        }
-      }
-    }
-  </script>
-  <style type="text/tailwindcss">
-    @layer utilities {
-      .content-auto {
-        content-visibility: auto;
-      }
-    }
-  </style>
-  <title>Trade Evo Lab by Cahit Karahan</title>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Trade Evo Lab · Read a candlestick | Cahit Karahan</title>
+ <meta name="description" content="Explore the open, high, low and close of 15 sample candles in a browser chart by Cahit Karahan. Select a bar or inspect the sample data.">
+ <meta name="theme-color" content="#f8f7f2">
+ <link rel="stylesheet" href="assets/css/main.css">
+ <script src="assets/js/UI/evo_chart.js" defer></script>
+ <script src="assets/js/main.js" defer></script>
+ <script src="assets/js/UI/windows.js" defer></script>
 </head>
-<body class="bg-gray-100">
-  <canvas id="evo-chart"></canvas>
-  <!-- Evo Chart JS -->
-  <script src="assets/js/UI/evo_chart.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/UI/windows.js"></script>
+<body>
+<header class="mast"><a class="ck" href="https://theomgdev.github.io/" aria-label="Cahit Karahan"><svg viewBox="0 0 76 42" width="46" height="28" aria-hidden="true"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg><span>Cahit Karahan</span></a><strong>Trade Evo Lab</strong>
+<a href="#sample">Data</a><a href="https://github.com/theomgdev/Trade-Evo-Lab">GitHub ↗</a></header>
+<main>
+ <section class="intro">
+  <div><div class="kicker">Chart prototype / 01</div><h1>Read a candle<span>.</span></h1></div>
+  <p>Each candle packs four prices into one shape. Pick one to see where it opened, how far it moved and where it closed.</p>
+ </section>
+ <div class="plot">
+  <figure>
+   <figcaption><strong>15 simulated periods</strong><span><i></i> Up <i></i> Down</span></figcaption>
+   <div id="evo-chart" role="group" aria-label="Sample candles. Use the left and right arrows to move between periods."></div>
+   <small>Select a candle or use the ← → keys. All values are illustrative.</small>
+  </figure>
+  <section class="readout" aria-label="Candle detail">
+   <div class="steps"><strong id="period"></strong><button id="prev" aria-label="Previous period">←</button><button id="next" aria-label="Next period">→</button></div>
+   <div aria-live="polite" aria-atomic="true">
+    <div id="move"></div><dl></dl>
+   </div>
+   <p>The body runs from open to close. The thin line spans the low and high.</p>
+  </section>
+ </div>
+ <details id="sample">
+  <summary>Inspect the sample data</summary>
+  <div class="tools"><input type="search" placeholder="Filter values" aria-label="Filter values"><button id="csv">Download CSV ↓</button></div>
+  <table><thead><tr></tr></thead><tbody></tbody></table><p id="empty" hidden>No matching periods.</p>
+ </details>
+</main>
+<footer><div><div class="kicker">Next experiment</div><h2>What if every bar held the same traded value?</h2></div><a href="https://theomgdev.github.io/DollarBars/">Explore DollarBars ↗</a></footer>
 </body>
 </html>

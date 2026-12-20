@@ -1,17 +1,8 @@
 # Trade-Evo Lab by Cahit Karahan
 
-Trade-Evo Lab is a trading laboratory that allows you to create and test your **no-code** trading strategies on historical data. It is a simple and easy-to-use tool that allows you to test your trading strategies on historical data. You can backtest your strategies, optimize them, and analyze the results. Trade-Evo Lab is a great tool for traders who want to test their strategies before using them in real trading.
+[Explore the candlestick demo](https://theomgdev.github.io/Trade-Evo-Lab/). Select any of 15 simulated periods to inspect its open, high, low, close and percentage change. The data table supports sorting, search and CSV export.
 
-## Live Demo
-**[Go To Trade-Evo Lab](https://theomgdev.github.io/Trade-Evo-Lab/)**
-
-## Features
-- **No-code** trading strategy creation using block based programming
-- Backtesting of trading strategies on historical data
-- Optimization of trading strategies
-- Analysis of trading strategies
-- Easy-to-use interface
-- Simple and intuitive design
+This prototype explores chart interaction. Live data, strategy building and backtesting are outside the demo. For charts built from public exchange data, see [DollarBars](https://theomgdev.github.io/DollarBars/).
 
 ## Installation
 - Clone the repository

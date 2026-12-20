@@ -1,119 +1,50 @@
-var defaultWinOpt = {
-    theme: 'dark',
-    position: 'center',
-    setStatus: 'minimized',
-    contentSize: {
-        width: function() {
-            return Math.min(window.innerWidth * 0.8, 800);
-        },
-        height: function() {
-            return window.innerHeight * 0.8;
-        }
-    },
-    headerControls: {
-        close: 'remove'
-    }
-};
+'use strict';
 
-// ########## DATA MANAGEMENT WINDOW ##########
-//data management window for evo-chart using JSPanel
-let dataManWindow = jsPanel.create({
-    theme: defaultWinOpt.theme,
-    headerTitle: 'Data Manager',
-    position: defaultWinOpt.position,
-    setStatus: defaultWinOpt.setStatus,
-    contentSize: defaultWinOpt.contentSize,
-    headerControls: defaultWinOpt.headerControls,
-    content: `
-        <div class="p-3">
-            <div class="flex flex-wrap -mx-3 mb-6">
-            <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
-                <label class="block uppercase tracking-wide text-slate-700 text-xs font-bold mb-2" for="grid-symbol">
-                    Symbol
-                </label>
-                <input class="appearance-none block w-full bg-slate-200 text-slate-700 border border-slate-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="grid-symbol" type="text" placeholder="BTC">
-            </div>
-            <div class="w-full md:w-1/2 px-3">
-                <label class="block uppercase tracking-wide text-slate-700 text-xs font-bold mb-2" for="grid-interval">
-                    Interval
-                </label>
-                <select class="block appearance-none w-full bg-slate-200 border border-slate-200 text-slate-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-slate-500" id="grid-interval">
-                    <option>1m</option>
-                    <option>5m</option>
-                    <option>15m</option>
-                    <option>30m</option>
-                    <option>1h</option>
-                    <option>1d</option>
-                </select>
-            </div>
-            </div>
-            <div class="flex flex-wrap -mx-3 mb-6">
-                <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
-                    <label class="block uppercase tracking-wide text-slate-700 text-xs font-bold mb-2" for="grid-start-date">
-                        Start Date
-                    </label>
-                    <input class="appearance-none block w-full bg-slate-200 text-slate-700 border border-slate-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="grid-start-date" type="date">
-                </div>
-                <div class="w-full md:w-1/2 px-3">
-                    <label class="block uppercase tracking-wide text-slate-700 text-xs font-bold mb-2" for="grid-end-date">
-                        End Date
-                    </label>
-                    <input class="appearance-none block w-full bg-slate-200 text-slate-700 border border-slate-200 rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="grid-end-date" type="date">
-                </div>
-            </div>
-            <!-- Data Source -->
-            <div class="flex flex-wrap -mx-3 mb-6">
-                <div class="w-full px-3">
-                    <label class="block uppercase tracking-wide text-slate-700 text-xs font-bold mb-2" for="grid-data-source">
-                        Data Source
-                    </label>
-                    <select class="block appearance-none w-full bg-slate-200 border border-slate-200 text-slate-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-slate-500" id="grid-data-source">
-                        <option>Binance</option>
-                        <option disabled>Yahoo Finance (WIP)</option>
-                        <option disabled>Alpha Vantage (WIP)</option>
-                    </select>
-                </div>
-            </div>
-            <button id="get-data" class="bg-slate-500 hover:bg-slate-700 text-white font-bold py-2 px-4 rounded w-full mb-3" onclick="getData()">
-                Get Data
-            </button>
-            <p class="text-sm mb-3"><a href="https://theomgdev.github.io/" target="_blank" rel="noopener noreferrer">Cahit Karahan</a> · <a href="https://theomgdev.github.io/DollarBars/" target="_blank" rel="noopener noreferrer">Replay markets in DollarBars ↗</a></p>
-            <div id="evo-chart-data" style="overflow-y: auto; height: 100%;">
-            </div>
-        </div>
-    `,
-    callback: function() {
-        //Show data array(array (time, open, high, low, close)) in a jQuery datatable
-        $('#evo-chart-data').html(`
-            <style>
-                #evo-chart-data-table {
-                    width: 100%;
-                }
-            </style>
-            <table id="evo-chart-data-table" style="width: 100%;">
-            </table>
-        `);
-        $('#evo-chart-data-table').DataTable({
-            //enable horizontal scrolling
-            data: data.map((d) => {
-                return [
-                    //d[0] is time so we need to convert it to datetime string
-                    new Date(d[0]).toLocaleString(),
-                    d[1],
-                    d[2],
-                    d[3],
-                    d[4]
-                ];
-            }),
-            columns: [
-                { title: "Time" },
-                { title: "Open" },
-                { title: "High" },
-                { title: "Low" },
-                { title: "Close" }
-            ]
-        });
-        $('#evo-chart-data-table').addClass('text-center');
+const columns = ['Period','Open','High','Low','Close'];
+const tableHead = document.querySelector('thead tr');
+const tableBody = document.querySelector('tbody');
+const search = document.querySelector('input[type=search]');
+const rows = sample.map(([id,...prices]) => [id+1,...prices]);
+let sortKey = 0;
+let order = 1;
+
+function renderTable() {
+    tableBody.replaceChildren();
+    const sorted = rows.filter(row=>row.some(v=>String(v).includes(search.value.trim())))
+        .sort((a,b)=>order*(a[sortKey]-b[sortKey]));
+    document.getElementById('empty').hidden = sorted.length !== 0;
+    for (const [period,...prices] of sorted) {
+        const row = tableBody.insertRow();
+        const button = row.insertCell().appendChild(document.createElement('button'));
+        button.textContent = period;
+        button.setAttribute('aria-label','Show period '+period);
+        button.onclick = () => chart.select(period-1,true);
+        for (const price of prices) row.insertCell().textContent = price;
     }
+    Array.from(tableHead.cells).forEach((cell,i) => {
+        cell.setAttribute('aria-sort', i===sortKey ? (order===1?'ascending':'descending') : 'none');
+        cell.firstChild.textContent = columns[i]+(i===sortKey ? (order===1?' ↑':' ↓') : '');
+    });
+}
+
+columns.forEach((label,i) => {
+    const cell = tableHead.appendChild(document.createElement('th'));
+    const button = cell.appendChild(document.createElement('button'));
+    button.onclick = () => {
+        order = sortKey===i ? -order : 1;
+        sortKey = i;
+        renderTable();
+    };
 });
-// ########## DATA MANAGEMENT WINDOW END ##########
+search.oninput = renderTable;
+document.getElementById('csv').onclick = () => {
+    const file = new Blob([[columns,...rows].map(row=>row.join(',')).join('\n')],{type:'text/csv'});
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(file);
+    link.download = 'trade-evo-sample.csv';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+renderTable();
+if (location.hash==='#sample') document.getElementById('sample').open = true;
+document.querySelector('a[href="#sample"]').onclick = () => { document.getElementById('sample').open = true; };

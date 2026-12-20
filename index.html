@@ -3,20 +3,23 @@
 <head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1">
- <title>Trade Evo Lab · Read a candlestick | Cahit Karahan</title>
+ <title>Trade Evo Lab · Candlestick explorer</title>
  <meta name="description" content="Explore the open, high, low and close of 15 sample candles in a browser chart by Cahit Karahan. Select a bar or inspect the sample data.">
- <meta name="theme-color" content="#f8f7f2">
+ <meta name="theme-color" content="#161a25">
  <link rel="stylesheet" href="assets/css/main.css">
  <script src="assets/js/UI/evo_chart.js" defer></script>
  <script src="assets/js/main.js" defer></script>
  <script src="assets/js/UI/windows.js" defer></script>
 </head>
 <body>
-<header class="mast"><a class="ck" href="https://theomgdev.github.io/" aria-label="Cahit Karahan"><svg viewBox="0 0 76 42" width="46" height="28" aria-hidden="true"><path fill="currentColor" d="M32 10A18 18 0 1 0 32 32l-7-5a9.5 9.5 0 1 1 0-12zM31 3h9v13L52 3h11L47 20l16 19H51L40 25v14h-9z"/><circle cx="69" cy="34.5" r="4.8" fill="#ff4a12"/></svg><span>Cahit Karahan</span></a><strong>Trade Evo Lab</strong>
+<header class="mast"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+ <path d="M5 12v14M14 2v19M23 6v18" stroke="#3dd2bd" stroke-width="2"/>
+ <path d="M5 14v9M14 5v12" stroke="#3dd2bd" stroke-width="6"/>
+ <path d="M23 10v10" stroke="#fd7482" stroke-width="6"/></svg><strong>Trade Evo Lab</strong>
 <a href="#sample">Data</a><a href="https://github.com/theomgdev/Trade-Evo-Lab">GitHub ↗</a></header>
 <main>
  <section class="intro">
-  <div><div class="kicker">Chart prototype / 01</div><h1>Read a candle<span>.</span></h1></div>
+  <div><div class="kicker">OHLC · Practice chart</div><h1>Candlestick explorer</h1></div>
   <p>Each candle packs four prices into one shape. Pick one to see where it opened, how far it moved and where it closed.</p>
  </section>
  <div class="plot">
@@ -39,6 +42,6 @@
   <table><thead><tr></tr></thead><tbody></tbody></table><p id="empty" hidden>No matching periods.</p>
  </details>
 </main>
-<footer><div><div class="kicker">Next experiment</div><h2>What if every bar held the same traded value?</h2></div><a href="https://theomgdev.github.io/DollarBars/">Explore DollarBars ↗</a></footer>
+
 </body>
 </html>

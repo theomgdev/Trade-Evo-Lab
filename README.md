@@ -1,8 +1,8 @@
 # Trade-Evo Lab by Cahit Karahan
 
-[Explore the candlestick demo](https://theomgdev.github.io/Trade-Evo-Lab/). Select any of 15 simulated periods to inspect its open, high, low, close and percentage change. The data table supports sorting, search and CSV export.
+[Explore the candlestick demo](https://tradeevo.cahitkarahan.com/). Select any of 15 simulated periods to inspect its open, high, low, close and percentage change. The data table supports sorting, search and CSV export.
 
-This prototype explores chart interaction. Live data, strategy building and backtesting are outside the demo. For charts built from public exchange data, see [DollarBars](https://theomgdev.github.io/DollarBars/).
+This prototype explores chart interaction. Live data, strategy building and backtesting are outside the demo. For charts built from public exchange data, see [DollarBars](https://dollarbars.cahitkarahan.com/).
 
 ## Installation
 - Clone the repository
